@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhysicsVerse – Learn Physics the Fun Way!</title>
+  <meta name="description" content="Interactive physics learning platform for Class 6-10 students. Explore Motion, Light, Sound, Electricity, Gravity and more with fun animations and quizzes."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== CANVAS BACKGROUND ===== -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">⚛️ PhysicsVerse</a>
+    <ul class="nav-links">
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#explorer">Explorer</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#funfacts">Fun Facts</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollToSection('topics')">Start Learning</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#topics" onclick="toggleMenu()">Topics</a>
+    <a href="#explorer" onclick="toggleMenu()">Explorer</a>
+    <a href="#quiz" onclick="toggleMenu()">Quiz</a>
+    <a href="#funfacts" onclick="toggleMenu()">Fun Facts</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎓 Class 6 – 10 | Interactive Learning</div>
+    <h1>Discover the <span class="gradient-text">Universe</span> of Physics</h1>
+    <p class="hero-sub">Explore forces, light, sound, electricity & more through fun animations, experiments and brain-busting quizzes!</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('topics')">🚀 Explore Topics</button>
+      <button class="btn-secondary" onclick="scrollToSection('quiz')">🧠 Take a Quiz</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Topics</span></div>
+      <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Concepts</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Quiz Questions</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit-system">
+      <div class="nucleus">⚛️</div>
+      <div class="orbit orbit-1"><div class="electron e1">⚡</div></div>
+      <div class="orbit orbit-2"><div class="electron e2">💡</div></div>
+      <div class="orbit orbit-3"><div class="electron e3">🔊</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOPICS ===== -->
+<section id="topics" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📚 Curriculum</div>
+      <h2>Choose Your <span class="gradient-text">Topic</span></h2>
+      <p>Click any topic to dive deep into concepts with interactive explanations</p>
+    </div>
+    <div class="topics-grid" id="topics-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT EXPLORER ===== -->
+<section id="explorer" class="section dark-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🔬 Deep Dive</div>
+      <h2>Concept <span class="gradient-text">Explorer</span></h2>
+      <p>Select a topic above to explore its concepts here</p>
+    </div>
+    <div id="explorer-content" class="explorer-placeholder">
+      <div class="placeholder-icon">☝️</div>
+      <p>Pick a topic from above to start exploring!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTERACTIVE SIMULATIONS ===== -->
+<section id="simulations" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⚗️ Simulations</div>
+      <h2>Try It <span class="gradient-text">Yourself!</span></h2>
+      <p>Play with these interactive simulations to see physics in action</p>
+    </div>
+    <div class="sims-grid">
+
+      <!-- Projectile Sim -->
+      <div class="sim-card">
+        <h3>🎯 Projectile Motion</h3>
+        <div class="sim-area" id="projectile-area">
+          <canvas id="projectile-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Angle: <span id="angle-val">45</span>°
+            <input type="range" id="angle-slider" min="10" max="80" value="45"/>
+          </label>
+          <label>Speed: <span id="speed-val">50</span>
+            <input type="range" id="speed-slider" min="20" max="100" value="50"/>
+          </label>
+          <button class="btn-sim" onclick="launchProjectile()">🚀 Launch!</button>
+        </div>
+      </div>
+
+      <!-- Sound Wave Sim -->
+      <div class="sim-card">
+        <h3>🔊 Sound Waves</h3>
+        <div class="sim-area">
+          <canvas id="wave-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Frequency: <span id="freq-val">3</span>Hz
+            <input type="range" id="freq-slider" min="1" max="8" value="3"/>
+          </label>
+          <label>Amplitude: <span id="amp-val">50</span>
+            <input type="range" id="amp-slider" min="10" max="80" value="50"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- Light Refraction -->
+      <div class="sim-card">
+        <h3>💡 Light Refraction</h3>
+        <div class="sim-area">
+          <canvas id="refraction-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Incident Angle: <span id="inc-val">45</span>°
+            <input type="range" id="inc-slider" min="5" max="85" value="45"/>
+          </label>
+          <label>Medium: 
+            <select id="medium-select" onchange="drawRefraction()">
+              <option value="1.33">Water (n=1.33)</option>
+              <option value="1.5">Glass (n=1.50)</option>
+              <option value="2.42">Diamond (n=2.42)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pendulum Sim -->
+      <div class="sim-card">
+        <h3>🕰️ Pendulum Motion</h3>
+        <div class="sim-area">
+          <canvas id="pendulum-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Length: <span id="pend-len-val">120</span>px
+            <input type="range" id="pend-len" min="50" max="160" value="120"/>
+          </label>
+          <label>Gravity: <span id="pend-grav-val">9.8</span> m/s²
+            <input type="range" id="pend-grav" min="1" max="25" value="9" step="0.1"/>
+          </label>
+          <button class="btn-sim" onclick="resetPendulum()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- Ohm's Law Circuit -->
+      <div class="sim-card">
+        <h3>⚡ Ohm's Law Circuit</h3>
+        <div class="sim-area">
+          <canvas id="circuit-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Voltage (V): <span id="volt-val">12</span>V
+            <input type="range" id="volt-slider" min="1" max="24" value="12"/>
+          </label>
+          <label>Resistance (Ω): <span id="res-val">6</span>Ω
+            <input type="range" id="res-slider" min="1" max="20" value="6"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- Planet Gravity -->
+      <div class="sim-card">
+        <h3>🪐 Gravity on Planets</h3>
+        <div class="sim-area">
+          <canvas id="gravity-canvas" width="380" height="200"></canvas>
+        </div>
+        <div class="sim-controls">
+          <label>Drop from planet:
+            <select id="planet-select" onchange="dropBall()">
+              <option value="9.8">🌍 Earth (9.8)</option>
+              <option value="3.7">🔴 Mars (3.7)</option>
+              <option value="1.6">🌕 Moon (1.6)</option>
+              <option value="24.8">🟠 Jupiter (24.8)</option>
+              <option value="8.87">☀️ Venus (8.87)</option>
+            </select>
+          </label>
+          <button class="btn-sim" onclick="dropBall()">🪨 Drop Ball!</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="section dark-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🧠 Test Yourself</div>
+      <h2>Physics <span class="gradient-text">Quiz</span></h2>
+      <p>Answer 10 questions and see how much you've learned!</p>
+    </div>
+    <div class="quiz-wrapper">
+      <div id="quiz-start" class="quiz-start">
+        <div class="quiz-start-icon">🎮</div>
+        <h3>Select Your Class & Start!</h3>
+        <p>Competency-based questions tailored to your class level</p>
+        <div class="class-selector">
+          <button class="class-btn active" id="cls-btn-all" onclick="setClass('all',this)">🌐 All Classes</button>
+          <button class="class-btn" id="cls-btn-6" onclick="setClass('6',this)">Class 6</button>
+          <button class="class-btn" id="cls-btn-7" onclick="setClass('7',this)">Class 7</button>
+          <button class="class-btn" id="cls-btn-8" onclick="setClass('8',this)">Class 8</button>
+          <button class="class-btn" id="cls-btn-9" onclick="setClass('9',this)">Class 9</button>
+          <button class="class-btn" id="cls-btn-10" onclick="setClass('10',this)">Class 10</button>
+        </div>
+        <div id="quiz-meta" class="quiz-meta">🌐 Mixed questions from all classes · 10 questions</div>
+        <button class="btn-primary" onclick="startQuiz()">🚀 Start Quiz!</button>
+      </div>
+      <div id="quiz-box" class="quiz-box" style="display:none;">
+        <div class="quiz-header">
+          <span id="quiz-progress">Question 1 / 10</span>
+          <span id="quiz-score-live">Score: 0</span>
+        </div>
+        <div class="quiz-progress-bar"><div id="quiz-bar" style="width:0%"></div></div>
+        <div id="quiz-question" class="quiz-question"></div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+        <button id="quiz-next-btn" class="btn-primary" onclick="nextQuestion()" style="display:none;">Next →</button>
+      </div>
+      <div id="quiz-result" class="quiz-result" style="display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FUN FACTS ===== -->
+<section id="funfacts" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🤯 Mind Blown</div>
+      <h2>Physics <span class="gradient-text">Fun Facts</span></h2>
+      <p>Prepare to be amazed!</p>
+    </div>
+    <div class="facts-grid" id="facts-grid"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">⚛️ PhysicsVerse</div>
+    <p>Made with ❤️ for curious minds | Class 6–10 Physics</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#topics">Topics</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOPIC MODAL -->
+<div id="topic-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+</body>
+</html>
